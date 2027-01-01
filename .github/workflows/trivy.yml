@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
           format: 'sarif'
@@ -52,7 +52,7 @@ jobs:
       - uses: docker/setup-buildx-action@v3
       - name: Build local image
         run: docker buildx build --load -t tm:scan --build-arg VERSION=scan .
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'tm:scan'
           format: 'sarif'
